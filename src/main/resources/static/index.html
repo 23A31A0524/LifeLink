@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeLink | Blood Donation Network</title>
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,sans-serif;color:#19263b;background:#fff}
+button,input,select{font:inherit}
+button,a{cursor:pointer}
+a{text-decoration:none;color:inherit}
+button{border:0}
+header{background:white;position:sticky;top:0;z-index:10;box-shadow:0 2px 15px #00000012}
+.nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:18px 24px;gap:18px;flex-wrap:wrap}
+.logo{font-size:29px;font-weight:800;color:#c51632;display:flex;align-items:center;gap:10px}
+.logo span{color:#19263b}
+.brand-icon{background:#c51632;color:white;border-radius:12px;padding:8px 12px;font-size:24px}
+nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+nav a{font-size:14px;font-weight:600}
+nav a:hover{color:#c51632}
+.btn{display:inline-block;background:#c51632;color:white;border-radius:9px;padding:13px 23px;font-weight:700;transition:.2s}
+.btn:hover{background:#a80d26;transform:translateY(-2px)}
+.outline{background:transparent;border:1px solid #c51632;color:#c51632}
+.outline:hover{background:#fff0f2}
+.hero{background:linear-gradient(120deg,#fff1f2,#fff 55%,#ffe0e5);overflow:hidden}
+.hero-inner{max-width:1200px;margin:auto;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:35px;padding:65px 24px}
+.eyebrow{color:#b7112d;font-size:13px;letter-spacing:2px;font-weight:800;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,5vw,68px);line-height:1.08;letter-spacing:-2px;margin:18px 0}
+.hero h1 em{font-style:normal;color:#c51632}
+.hero p{color:#526176;font-size:19px;line-height:1.7;max-width:550px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.hero-art{background:linear-gradient(145deg,#c51632,#f45b70);border-radius:32px;min-height:350px;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 20px 45px #b91c3230}
+.hero-art svg{width:80%;max-width:380px}
+.art-label{position:absolute;bottom:20px;left:20px;right:20px;background:#ffffffed;border-radius:12px;padding:14px;text-align:center;font-weight:700;color:#a30e28}
+.strip{background:#19263b;color:white;padding:20px;text-align:center;font-weight:600;letter-spacing:.5px}
+.section{max-width:1200px;margin:auto;padding:65px 24px}
+.section-title{text-align:center;margin-bottom:30px}
+.section-title h2{font-size:36px;margin:8px 0 12px}
+.section-title p{color:#627086;line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{border:1px solid #eadfe2;border-radius:18px;background:white;padding:25px;box-shadow:0 6px 20px #19263b08}
+.card h3{margin:14px 0 10px;font-size:21px}
+.card p{color:#627086;line-height:1.6}
+.number{width:44px;height:44px;background:#ffe8ed;color:#b7112d;display:grid;place-items:center;border-radius:13px;font-size:21px;font-weight:800}
+.soft{background:#fff6f7}
+.groups{display:grid;grid-template-columns:repeat(8,1fr);gap:12px}
+.group{background:white;border:1px solid #f2ccd3;border-radius:14px;text-align:center;padding:22px 5px;color:#b7112d;font-size:24px;font-weight:bold}
+.cta{background:linear-gradient(120deg,#9d1028,#d51c3b);border-radius:22px;color:white;padding:35px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta h2{margin:0 0 10px}
+.cta p{margin:0;line-height:1.6}
+.white{background:white;color:#b7112d}
+.white:hover{background:#ffe8ed}
+footer{background:#19263b;color:#e4e8ef;padding:35px 24px}
+.footer-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{color:#c5cbd6;line-height:1.6}
+footer .logo{color:white}
+dialog{border:0;border-radius:20px;width:min(540px,94vw);max-height:90vh;padding:26px;color:#19263b;box-shadow:0 20px 70px #0004}
+dialog::backdrop{background:#10182899}
+.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dialog-head h2{margin:0;color:#b7112d}
+.close{background:#f1f2f5;border-radius:50%;width:36px;height:36px;font-size:22px}
+form label{display:block;font-weight:600;margin:14px 0 6px;font-size:14px}
+form input,form select{width:100%;padding:11px;border:1px solid #cbd2dc;border-radius:8px;background:white;color:#19263b}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+form .btn{width:100%;margin-top:20px}
+.msg{font-size:14px;min-height:18px}
+@media(max-width:760px){
+.hero-inner{grid-template-columns:1fr;padding:35px 20px}
+.hero-art{min-height:260px}
+.cards{grid-template-columns:1fr}
+.groups{grid-template-columns:repeat(4,1fr)}
+nav{gap:12px}
+.section{padding:40px 20px}
+.form-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<header>
+<div class="nav">
+<a class="logo" href="#home"><span class="brand-icon">♥</span>Life<span>Link</span></a>
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#how">How It Works</a>
+<a href="#groups">Blood Groups</a>
+<a href="/login">Admin Login</a>
+<button class="btn" onclick="openForm('donorDialog')">Register Donor</button>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div class="hero-inner">
+<div>
+<div class="eyebrow">Blood Donation Network</div>
+<h1>One Donation.<br><em>Many Lives.</em></h1>
+<p>LifeLink connects willing blood donors with patients and hospitals in need. Together, we can make every donation count.</p>
+<div class="actions">
+<button class="btn" onclick="openForm('donorDialog')">Become a Donor</button>
+<button class="btn outline" onclick="openForm('requestDialog')">Request Blood</button>
+</div>
+</div>
+
+<div class="hero-art">
+<svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg" aria-label="Blood donation illustration">
+<circle cx="200" cy="145" r="125" fill="#ffffff" opacity=".12"/>
+<path d="M200 20 C178 60 112 125 112 177 A88 88 0 0 0 288 177 C288 125 222 60 200 20Z" fill="#fff"/>
+<path d="M200 215 C175 196 146 178 146 155 C146 128 181 119 200 144 C219 119 254 128 254 155 C254 178 225 196 200 215Z" fill="#c51632"/>
+<path d="M82 93v30m-15-15h30M310 62v24m-12-12h24" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+</svg>
+<div class="art-label">Donate Blood • Save Lives</div>
+</div>
+</div>
+</section>
+
+<div class="strip">Connecting Donors &nbsp; • &nbsp; Supporting Patients &nbsp; • &nbsp; Saving Lives</div>
+
+<section class="section" id="about">
+<div class="section-title">
+<div class="eyebrow">About LifeLink</div>
+<h2>A smarter blood donation network</h2>
+<p>One platform to connect blood donors and blood requests.</p>
+</div>
+<div class="cards">
+<article class="card">
+<div class="number">♥</div>
+<h3>Donor Network</h3>
+<p>Build a community of registered donors with blood group and location information.</p>
+</article>
+<article class="card">
+<div class="number">+</div>
+<h3>Blood Requests</h3>
+<p>Submit blood requirements with hospital details and urgency levels.</p>
+</article>
+<article class="card">
+<div class="number">✓</div>
+<h3>Request Tracking</h3>
+<p>Administrators can review and manage donor records and blood requests.</p>
+</article>
+</div>
+</section>
+
+<div class="soft">
+<section class="section" id="how">
+<div class="section-title">
+<div class="eyebrow">Simple Process</div>
+<h2>How LifeLink Works</h2>
+</div>
+<div class="cards">
+<article class="card">
+<div class="number">01</div>
+<h3>Register</h3>
+<p>Donors register their blood group, city and contact information.</p>
+</article>
+<article class="card">
+<div class="number">02</div>
+<h3>Request</h3>
+<p>Patients or their representatives submit a blood requirement.</p>
+</article>
+<article class="card">
+<div class="number">03</div>
+<h3>Coordinate</h3>
+<p>Administrators review requests and coordinate with donors.</p>
+</article>
+</div>
+</section>
+</div>
+
+<section class="section" id="groups">
+<div class="section-title">
+<div class="eyebrow">Blood Groups</div>
+<h2>Know Your Blood Group</h2>
+<p>LifeLink supports registration for all eight common blood groups.</p>
+</div>
+<div class="groups">
+<div class="group">A+</div>
+<div class="group">A−</div>
+<div class="group">B+</div>
+<div class="group">B−</div>
+<div class="group">AB+</div>
+<div class="group">AB−</div>
+<div class="group">O+</div>
+<div class="group">O−</div>
+</div>
+</section>
+
+<section class="section">
+<div class="cta">
+<div>
+<h2>Need blood urgently?</h2>
+<p>Submit a request for administrator review.</p>
+</div>
+<button class="btn white" onclick="openForm('requestDialog')">Request Blood</button>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="footer-inner">
+<div>
+<div class="logo">LifeLink</div>
+<p>Blood Donation Management System</p>
+</div>
+<div>
+<a href="#home">Home</a> · <a href="#about">About</a> · <a href="/login">Admin</a>
+<p>© 2026 LifeLink</p>
+</div>
+</div>
+</footer>
+
+<dialog id="donorDialog">
+<div class="dialog-head">
+<h2>Donor Registration</h2>
+<button class="close" onclick="closeForm('donorDialog')" aria-label="Close">×</button>
+</div>
+<form id="donorForm">
+<label for="fullName">Full Name</label>
+<input id="fullName" required>
+<div class="form-grid">
+<div>
+<label for="age">Age</label>
+<input id="age" type="number" min="18" max="65" required>
+</div>
+<div>
+<label for="gender">Gender</label>
+<select id="gender" required>
+<option value="">Select</option>
+<option>Male</option><option>Female</option><option>Other</option>
+</select>
+</div>
+</div>
+<label for="donorBloodGroup">Blood Group</label>
+<select id="donorBloodGroup" required>
+<option value="">Select blood group</option>
+<option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+<option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+</select>
+<label for="donorCity">City</label>
+<input id="donorCity" required>
+<label for="phone">Phone Number</label>
+<input id="phone" type="tel" pattern="[0-9]{10}" title="Enter 10 digits" required>
+<label for="email">Email</label>
+<input id="email" type="email" required>
+<label for="lastDonationDate">Last Donation Date (Optional)</label>
+<input id="lastDonationDate" type="date">
+<button class="btn" type="submit">Register Donor</button>
+<p class="msg" id="donorMessage" role="status"></p>
+</form>
+</dialog>
+
+<dialog id="requestDialog">
+<div class="dialog-head">
+<h2>Request Blood</h2>
+<button class="close" onclick="closeForm('requestDialog')" aria-label="Close">×</button>
+</div>
+<form id="requestForm">
+<label for="patientName">Patient Name</label>
+<input id="patientName" required>
+<label for="requestBloodGroup">Blood Group</label>
+<select id="requestBloodGroup" required>
+<option value="">Select blood group</option>
+<option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+<option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+</select>
+<label for="hospital">Hospital Name</label>
+<input id="hospital" required>
+<label for="requestCity">City</label>
+<input id="requestCity" required>
+<div class="form-grid">
+<div>
+<label for="units">Units Required</label>
+<input id="units" type="number" min="1" required>
+</div>
+<div>
+<label for="urgency">Urgency</label>
+<select id="urgency" required>
+<option value="">Select urgency</option>
+<option>Normal</option><option>Urgent</option><option>Critical</option>
+</select>
+</div>
+</div>
+<label for="contactNumber">Contact Number</label>
+<input id="contactNumber" type="tel" pattern="[0-9]{10}" title="Enter 10 digits" required>
+<button class="btn" type="submit">Submit Request</button>
+<p class="msg" id="requestMessage" role="status"></p>
+</form>
+</dialog>
+
+<script>
+const val=id=>document.getElementById(id).value;
+
+function openForm(id){
+document.getElementById(id).showModal();
+}
+
+function closeForm(id){
+document.getElementById(id).close();
+}
+
+async function submitData(event,url,data,messageId){
+event.preventDefault();
+const form=event.currentTarget;
+const button=form.querySelector('button[type="submit"]');
+const message=document.getElementById(messageId);
+button.disabled=true;
+message.textContent="Submitting...";
+message.style.color="#526176";
+
+try{
+const response=await fetch(url,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(data)
+});
+if(!response.ok) throw new Error("HTTP "+response.status);
+message.style.color="green";
+message.textContent="Submitted successfully!";
+form.reset();
+}catch(error){
+message.style.color="#b7112d";
+message.textContent="Submission failed. Check the server and try again.";
+console.error(error);
+}finally{
+button.disabled=false;
+}
+}
+
+document.getElementById("donorForm").addEventListener("submit",function(event){
+submitData(event,"/api/donors",{
+fullName:val("fullName"),
+age:Number(val("age")),
+gender:val("gender"),
+bloodGroup:val("donorBloodGroup"),
+city:val("donorCity"),
+phone:val("phone"),
+email:val("email"),
+available:true,
+lastDonationDate:val("lastDonationDate")||null
+},"donorMessage");
+});
+
+document.getElementById("requestForm").addEventListener("submit",function(event){
+submitData(event,"/api/requests",{
+patientName:val("patientName"),
+bloodGroup:val("requestBloodGroup"),
+hospital:val("hospital"),
+city:val("requestCity"),
+units:Number(val("units")),
+urgency:val("urgency"),
+contactNumber:val("contactNumber")
+},"requestMessage");
+});
+</script>
+</body>
+</html>

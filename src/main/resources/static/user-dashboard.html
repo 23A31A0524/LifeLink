@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LifeLink | User Dashboard</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f6fa;
+    color: #202b40;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: 0;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 245px;
+    background: #19263b;
+    color: white;
+    padding: 25px 17px;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #ff647d;
+    margin: 5px 10px 35px;
+}
+
+.logo span {
+    color: white;
+}
+
+.userbox {
+    background: #293950;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+}
+
+.userbox small {
+    color: #bdc8d8;
+}
+
+.nav button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 14px;
+    margin: 5px 0;
+    background: transparent;
+    color: #dce3ed;
+    border-radius: 9px;
+}
+
+.nav button:hover,
+.nav button.active {
+    background: #c51632;
+    color: white;
+}
+
+.main {
+    flex: 1;
+    min-width: 0;
+}
+
+.top {
+    height: 75px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    box-shadow: 0 2px 12px #00000009;
+}
+
+.content {
+    padding: 32px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+h1 {
+    margin: 0 0 12px;
+    font-size: 32px;
+}
+
+h2 {
+    margin: 0;
+}
+
+.muted {
+    color: #758196;
+    line-height: 1.7;
+}
+
+.primary {
+    background: #c51632;
+    color: white;
+    border-radius: 8px;
+    padding: 13px 20px;
+}
+
+.primary:hover {
+    background: #a91029;
+}
+
+.secondary {
+    background: white;
+    color: #bd1732;
+    border: 1px solid #bd1732;
+    border-radius: 8px;
+    padding: 13px 20px;
+}
+
+.secondary:hover {
+    background: #fff0f2;
+}
+
+.panel {
+    background: white;
+    border-radius: 14px;
+    padding: 23px;
+    box-shadow: 0 4px 16px #17243b0b;
+    margin-top: 20px;
+}
+
+.field {
+    margin: 15px 0;
+}
+
+.field label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d7dce5;
+    border-radius: 8px;
+    background: white;
+}
+
+.grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.tag {
+    display: inline-block;
+    background: #fff0f2;
+    color: #b7112d;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.message {
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.record {
+    border: 1px solid #e8ebf0;
+    border-radius: 10px;
+    padding: 16px;
+    margin: 12px 0;
+}
+
+.record strong {
+    color: #b7112d;
+}
+
+.empty {
+    padding: 20px;
+    background: #fff7f8;
+    border-radius: 10px;
+    color: #758196;
+    line-height: 1.6;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 18px 0;
+}
+
+/* DASHBOARD HERO */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 30px;
+    background: white;
+    border-radius: 18px;
+    padding: 38px;
+    box-shadow: 0 4px 20px #17243b0b;
+    min-height: 370px;
+}
+
+.hero h1 {
+    font-size: 39px;
+    line-height: 1.2;
+    color: #19263b;
+}
+
+.hero p {
+    font-size: 16px;
+    max-width: 530px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+/* SIMPLE BLOOD DONATION HEART */
+
+.hero-visual {
+    min-height: 290px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #fff0f2, #f9d9df);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-visual::before,
+.hero-visual::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: #ffffff75;
+}
+
+.hero-visual::before {
+    width: 230px;
+    height: 230px;
+    top: -75px;
+    right: -50px;
+}
+
+.hero-visual::after {
+    width: 180px;
+    height: 180px;
+    bottom: -85px;
+    left: -35px;
+}
+
+.donation-illustration {
+    width: 100%;
+    max-width: 430px;
+    position: relative;
+    z-index: 1;
+}
+
+.urgent-box {
+    margin-top: 22px;
+    background: #19263b;
+    color: white;
+    padding: 25px 28px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.urgent-box h2 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.urgent-box p {
+    color: #dce3ed;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.urgent-box .secondary {
+    white-space: nowrap;
+}
+
+/* SETTINGS */
+
+.setting {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 0;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.setting:last-child {
+    border-bottom: 0;
+}
+
+.setting p {
+    margin: 6px 0;
+    color: #758196;
+    font-size: 14px;
+}
+
+.switch {
+    width: 45px;
+    height: 24px;
+    accent-color: #c51632;
+}
+
+.profile-details {
+    margin-top: 15px;
+}
+
+.profile-line {
+    padding: 12px 0;
+    border-bottom: 1px solid #edf0f4;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.profile-line:last-child {
+    border-bottom: 0;
+}
+
+.profile-line span:first-child {
+    color: #758196;
+}
+
+.edit-button {
+    background: #fff0f2;
+    color: #bd1732;
+    border-radius: 8px;
+    width: 39px;
+    height: 39px;
+    font-size: 21px;
+}
+
+.edit-button:hover {
+    background: #fbdce2;
+}
+
+/* MODALS */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #10182899;
+    z-index: 20;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modalbox {
+    background: white;
+    border-radius: 17px;
+    padding: 25px;
+    width: min(540px, 100%);
+    max-height: 90vh;
+    overflow: auto;
+}
+
+.modalhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modalhead h2 {
+    color: #b7112d;
+}
+
+.close {
+    background: #f1f2f5;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    font-size: 22px;
+}
+
+form .primary {
+    width: 100%;
+    margin-top: 12px;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 25px;
+    }
+
+    .hero h1 {
+        font-size: 31px;
+    }
+
+    .hero-visual {
+        min-height: 250px;
+    }
+
+    .urgent-box {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media(max-width: 760px) {
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .logo {
+        margin: 5px 10px 15px;
+    }
+
+    .userbox {
+        display: none;
+    }
+
+    .nav {
+        display: flex;
+        overflow-x: auto;
+        gap: 5px;
+    }
+
+    .nav button {
+        white-space: nowrap;
+        width: auto;
+        margin: 0;
+    }
+
+    .content {
+        padding: 20px;
+    }
+
+    .top {
+        padding: 0 18px;
+    }
+
+    .grid2 {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-line {
+        flex-direction: column;
+        gap: 5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">♥ Life<span>Link</span></div>
+
+    <div class="userbox">
+        <strong id="sideName">Welcome!</strong><br>
+        <small>LifeLink Member</small>
+    </div>
+
+    <nav class="nav">
+        <button class="active" data-page="overview">▦ Dashboard</button>
+        <button data-page="donations">♥ My Donations</button>
+        <button data-page="requests">＋ My Requests</button>
+        <button data-page="certifications">♧ Certifications</button>
+        <button data-page="settings">⚙ Settings</button>
+    </nav>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+    <header class="top">
+        <strong id="pageTitle">Dashboard</strong>
+    </header>
+
+    <div class="content" id="content"></div>
+
+</main>
+</div>
+
+
+<!-- DONOR REGISTRATION MODAL -->
+
+<div class="modal" id="donorModal">
+
+<div class="modalbox">
+
+    <div class="modalhead">
+        <h2>Register as a Donor</h2>
+        <button class="close" onclick="closeModal('donorModal')">×</button>
+    </div>
+
+    <form id="donorForm">
+
+        <div class="field">
+            <label>Full Name</label>
+            <input id="dName" required>
+        </div>
+
+        <div class="grid2">
+
+            <div class="field">
+                <label>Age</label>
+                <input id="dAge" type="number" min="18" max="65" required>
+            </div>
+
+            <div class="field">
+                <label>Gender</label>
+                <select id="dGender" required>
+                    <option value="">Select</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="field">
+            <label>Blood Group</label>
+            <select id="dBlood" required>
+                <option value="">Select</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+                <option>O+</option>
+                <option>O-</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>City</label>
+            <input id="dCity" required>
+        </div>
+
+        <div class="grid2">
+
+            <div class="field">
+                <label>Phone</label>
+                <input id="dPhone" type="tel"
+                       pattern="[0-9]{10}" maxlength="10" required>
+            </div>
+
+            <div class="field">
+                <label>Email</label>
+                <input id="dEmail" type="email" required>
+            </div>
+
+        </div>
+
+        <div class="field">
+            <label>Last Donation Date (optional)</label>
+            <input id="dDate" type="date">
+        </div>
+
+        <button class="primary" type="submit">
+            Submit Donor Registration
+        </button>
+
+        <p class="message" id="donorMsg"></p>
+
+    </form>
+
+</div>
+</div>
+
+
+<!-- BLOOD REQUEST MODAL -->
+
+<div class="modal" id="requestModal">
+
+<div class="modalbox">
+
+    <div class="modalhead">
+        <h2>Request Blood</h2>
+        <button class="close" onclick="closeModal('requestModal')">×</button>
+    </div>
+
+    <form id="requestForm">
+
+        <div class="field">
+            <label>Patient Name</label>
+            <input id="rName" required>
+        </div>
+
+        <div class="field">
+            <label>Blood Group</label>
+            <select id="rBlood" required>
+                <option value="">Select</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+                <option>O+</option>
+                <option>O-</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Hospital Name</label>
+            <input id="rHospital" required>
+        </div>
+
+        <div class="field">
+            <label>City</label>
+            <input id="rCity" required>
+        </div>
+
+        <div class="grid2">
+
+            <div class="field">
+                <label>Units Required</label>
+                <input id="rUnits" type="number" min="1" required>
+            </div>
+
+            <div class="field">
+                <label>Urgency</label>
+                <select id="rUrgency" required>
+                    <option value="">Select</option>
+                    <option>Normal</option>
+                    <option>Urgent</option>
+                    <option>Critical</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="field">
+            <label>Contact Number</label>
+            <input id="rPhone" type="tel"
+                   pattern="[0-9]{10}" maxlength="10" required>
+        </div>
+
+        <button class="primary" type="submit">
+            Submit Blood Request
+        </button>
+
+        <p class="message" id="requestMsg"></p>
+
+    </form>
+
+</div>
+</div>
+
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+
+/* LOCAL STORAGE HELPERS */
+
+function read(key) {
+    try {
+        return JSON.parse(localStorage.getItem(key) || "[]");
+    } catch {
+        return [];
+    }
+}
+
+function save(key, data) {
+    localStorage.setItem(key, JSON.stringify(data));
+}
+
+
+/* MODAL FUNCTIONS */
+
+function openModal(id) {
+    $(id).classList.add("show");
+}
+
+function closeModal(id) {
+    $(id).classList.remove("show");
+}
+
+
+/* PAGE TITLES */
+
+const pageNames = {
+    overview: "Dashboard",
+    donations: "My Donations",
+    requests: "My Requests",
+    certifications: "Certifications",
+    settings: "Settings",
+    notifications: "Notification Preferences"
+};
+
+
+/* PAGE CONTENT */
+
+const pages = {
+
+overview: `
+
+    <section class="hero">
+
+        <div>
+
+            <h1>One Donation, Many Lives.</h1>
+
+            <p class="muted">
+                LifeLink connects willing blood donors with patients and
+                hospitals in need. Together we can make every donation count.
+                Donate blood, be someone's reason to smile.
+            </p>
+
+            <div class="hero-actions">
+
+                <button class="primary"
+                        onclick="openModal('donorModal')">
+                    ♥ Become a Donor
+                </button>
+
+                <button class="secondary"
+                        onclick="openModal('requestModal')">
+                    ＋ Request Blood
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- SIMPLE HEART AND BLOOD DROP ILLUSTRATION -->
+
+        <div class="hero-visual">
+
+            <svg class="donation-illustration"
+                 viewBox="0 0 440 310"
+                 xmlns="http://www.w3.org/2000/svg"
+                 role="img"
+                 aria-label="Red heart with a blood drop symbol">
+
+                <defs>
+                    <linearGradient id="heartGradient" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ff7188"/>
+                        <stop offset="50%" stop-color="#e51c42"/>
+                        <stop offset="100%" stop-color="#a90e2b"/>
+                    </linearGradient>
+
+                    <linearGradient id="dropGradient" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ff8497"/>
+                        <stop offset="55%" stop-color="#e51c42"/>
+                        <stop offset="100%" stop-color="#a90e2b"/>
+                    </linearGradient>
+
+                    <filter id="heartShadow" x="-30%" y="-30%" width="160%" height="160%">
+                        <feDropShadow dx="0" dy="9" stdDeviation="9"
+                                      flood-color="#bd1732" flood-opacity=".20"/>
+                    </filter>
+                </defs>
+
+                <!-- Soft decorative circles -->
+                <circle cx="220" cy="150" r="125"
+                        fill="#ffffff" opacity=".45"/>
+
+                <circle cx="85" cy="80" r="7"
+                        fill="#ed9cac" opacity=".8"/>
+
+                <circle cx="355" cy="225" r="10"
+                        fill="#ed9cac" opacity=".7"/>
+
+                <!-- Small sparkles -->
+                <path d="M90 155 V173 M81 164 H99"
+                      stroke="#df526d"
+                      stroke-width="3"
+                      stroke-linecap="round"/>
+
+                <path d="M352 75 V91 M344 83 H360"
+                      stroke="#df526d"
+                      stroke-width="3"
+                      stroke-linecap="round"/>
+
+                <!-- Main heart -->
+                <path
+                    d="M220 252
+                       C190 227 105 170 105 112
+                       C105 65 163 48 196 84
+                       L220 110
+                       L244 84
+                       C277 48 335 65 335 112
+                       C335 170 250 227 220 252Z"
+                    fill="url(#heartGradient)"
+                    filter="url(#heartShadow)"/>
+
+                <!-- Heart highlight -->
+                <path
+                    d="M126 111
+                       C126 83 153 69 177 82"
+                    stroke="#ffffff"
+                    stroke-width="9"
+                    stroke-linecap="round"
+                    fill="none"
+                    opacity=".55"/>
+
+                <!-- Blood drop in the center -->
+                <path
+                    d="M220 112
+                       C207 137 185 160 185 182
+                       C185 205 201 222 220 222
+                       C239 222 255 205 255 182
+                       C255 160 233 137 220 112Z"
+                    fill="#ffffff"
+                    opacity=".97"/>
+
+                <!-- Small red drop inside -->
+                <path
+                    d="M220 150
+                       C213 163 204 173 204 183
+                       C204 193 211 200 220 200
+                       C229 200 236 193 236 183
+                       C236 173 227 163 220 150Z"
+                    fill="url(#dropGradient)"/>
+
+                <!-- Decorative small hearts -->
+                <path
+                    d="M91 222
+                       C91 213 103 210 109 220
+                       C115 210 127 213 127 222
+                       C127 233 109 245 109 245
+                       C109 245 91 233 91 222Z"
+                    fill="#ef8fa0"
+                    opacity=".85"/>
+
+                <path
+                    d="M322 47
+                       C322 39 333 36 339 45
+                       C345 36 356 39 356 47
+                       C356 57 339 68 339 68
+                       C339 68 322 57 322 47Z"
+                    fill="#ef8fa0"
+                    opacity=".85"/>
+
+                <!-- Fine decorative curve -->
+                <path d="M135 270 Q220 294 305 270"
+                      stroke="#e99aa9"
+                      stroke-width="2"
+                      fill="none"
+                      stroke-linecap="round"
+                      opacity=".8"/>
+
+            </svg>
+
+        </div>
+
+    </section>
+
+
+    <section class="urgent-box">
+
+        <div>
+            <h2>Need blood urgently?</h2>
+            <p>
+                Submit a request for administrator review.
+            </p>
+        </div>
+
+        <button class="secondary"
+                onclick="openModal('requestModal')">
+            Request Blood
+        </button>
+
+    </section>
+
+`,
+
+donations: `
+
+    <h1>My Donations</h1>
+
+    <p class="muted">
+        Donor registrations you submitted through LifeLink.
+    </p>
+
+    <div class="actions">
+        <button class="primary"
+                onclick="openModal('donorModal')">
+            + Register as Donor
+        </button>
+    </div>
+
+    <div class="panel">
+        <h3>My Donor Registrations</h3>
+        <div id="donationRecords"></div>
+    </div>
+
+`,
+
+requests: `
+
+    <h1>My Requests</h1>
+
+    <p class="muted">
+        Review the blood requests you submitted.
+    </p>
+
+    <div class="actions">
+        <button class="primary"
+                onclick="openModal('requestModal')">
+            + Create Blood Request
+        </button>
+    </div>
+
+    <div class="panel">
+        <h3>Request History</h3>
+        <div id="requestRecords"></div>
+    </div>
+
+`,
+
+certifications: `
+
+    <h1>Certifications</h1>
+
+    <p class="muted">
+        View your blood donation certificates.
+    </p>
+
+    <div class="panel">
+        <h3>My Certificates</h3>
+
+        <div class="empty">
+            No certificates have been issued to your account yet.
+            Certificates can appear here after donation verification
+            and implementation of the certificate feature.
+        </div>
+    </div>
+
+`,
+
+settings: `
+
+    <h1>Settings</h1>
+
+    <p class="muted">
+        Manage your profile, notifications and account access.
+    </p>
+
+    <div class="panel">
+
+        <div class="setting">
+
+            <div>
+                <h3>Profile Information</h3>
+                <p>View and update your personal details.</p>
+            </div>
+
+            <button class="edit-button"
+                    onclick="editProfile()"
+                    title="Edit Profile"
+                    aria-label="Edit Profile">
+                ✎
+            </button>
+
+        </div>
+
+        <div id="profileSection"></div>
+
+    </div>
+
+    <div class="panel">
+
+        <div class="setting">
+
+            <div>
+                <strong>Notification Preferences</strong>
+                <p>Choose which updates you want to receive.</p>
+            </div>
+
+            <button class="secondary"
+                    onclick="showPage('notifications')">
+                Manage
+            </button>
+
+        </div>
+
+        <div class="setting">
+
+            <div>
+                <strong>Account Access</strong>
+                <p>Log out from your current session.</p>
+            </div>
+
+            <button class="secondary"
+                    onclick="location.href='/logout'">
+                Log Out
+            </button>
+
+        </div>
+
+    </div>
+
+`,
+
+notifications: `
+
+    <h1>Notification Preferences</h1>
+
+    <p class="muted">
+        Choose which updates you want to receive.
+    </p>
+
+    <div class="panel">
+
+        <div class="setting">
+            <div>
+                <strong>Blood Request Updates</strong>
+                <p>Updates about your submitted requests.</p>
+            </div>
+            <input class="switch"
+                   type="checkbox"
+                   id="nRequests">
+        </div>
+
+        <div class="setting">
+            <div>
+                <strong>Donation Reminders</strong>
+                <p>Reminders related to donor availability.</p>
+            </div>
+            <input class="switch"
+                   type="checkbox"
+                   id="nDonations">
+        </div>
+
+        <div class="setting">
+            <div>
+                <strong>LifeLink Announcements</strong>
+                <p>Important platform announcements.</p>
+            </div>
+            <input class="switch"
+                   type="checkbox"
+                   id="nNews">
+        </div>
+
+        <button class="primary"
+                onclick="saveNotifications()">
+            Save Preferences
+        </button>
+
+        <button class="secondary"
+                onclick="showPage('settings')">
+            Back to Settings
+        </button>
+
+        <p id="notificationMsg" class="message"></p>
+
+    </div>
+
+`
+
+};
+
+
+/* NAVIGATION */
+
+function showPage(page) {
+
+    document.querySelectorAll("[data-page]").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.page === page
+        );
+    });
+
+    $("pageTitle").textContent = pageNames[page] || "Settings";
+
+    $("content").innerHTML = pages[page] || pages.settings;
+
+    if (page === "donations") {
+        renderDonations();
+    }
+
+    if (page === "requests") {
+        renderRequests();
+    }
+
+    if (page === "settings") {
+        renderProfileSection();
+    }
+
+    if (page === "notifications") {
+        loadNotifications();
+    }
+}
+
+
+/* SIDEBAR CLICK EVENTS */
+
+document.querySelectorAll("[data-page]").forEach(button => {
+
+    button.addEventListener("click", () => {
+        showPage(button.dataset.page);
+    });
+
+});
+
+
+/* PROFILE DISPLAY */
+
+function renderProfileSection() {
+
+    const profile = JSON.parse(
+        localStorage.getItem("llProfile") || "{}"
+    );
+
+    const section = $("profileSection");
+
+    if (!profile.name) {
+
+        section.innerHTML = `
+            <div class="empty">
+                You have not added your profile details yet.
+                Click the edit icon to add your information.
+            </div>
+        `;
+
+        return;
+    }
+
+    section.innerHTML = `
+
+        <div class="profile-details">
+
+            <div class="profile-line">
+                <span>Full Name</span>
+                <strong>${escapeText(profile.name)}</strong>
+            </div>
+
+            <div class="profile-line">
+                <span>Email</span>
+                <strong>${escapeText(profile.email)}</strong>
+            </div>
+
+            <div class="profile-line">
+                <span>Phone</span>
+                <strong>${escapeText(profile.phone)}</strong>
+            </div>
+
+            <div class="profile-line">
+                <span>City</span>
+                <strong>${escapeText(profile.city)}</strong>
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* EDIT PROFILE */
+
+function editProfile() {
+
+    const profile = JSON.parse(
+        localStorage.getItem("llProfile") || "{}"
+    );
+
+    $("profileSection").innerHTML = `
+
+        <form id="profileForm">
+
+            <div class="field">
+                <label>Full Name</label>
+                <input id="pName"
+                       value="${escapeAttribute(profile.name || "")}"
+                       required>
+            </div>
+
+            <div class="field">
+                <label>Email</label>
+                <input id="pEmail"
+                       type="email"
+                       value="${escapeAttribute(profile.email || "")}"
+                       required>
+            </div>
+
+            <div class="field">
+                <label>Phone</label>
+                <input id="pPhone"
+                       type="tel"
+                       pattern="[0-9]{10}"
+                       maxlength="10"
+                       value="${escapeAttribute(profile.phone || "")}"
+                       required>
+            </div>
+
+            <div class="field">
+                <label>City</label>
+                <input id="pCity"
+                       value="${escapeAttribute(profile.city || "")}"
+                       required>
+            </div>
+
+            <button class="primary" type="submit">
+                Save Changes
+            </button>
+
+            <button class="secondary"
+                    type="button"
+                    onclick="cancelProfileEdit()">
+                Cancel
+            </button>
+
+            <p class="message" id="profileMsg"></p>
+
+        </form>
+
+    `;
+
+    $("profileForm").addEventListener("submit", saveProfile);
+
+}
+
+
+/* SAVE PROFILE */
+
+function saveProfile(event) {
+
+    event.preventDefault();
+
+    const profile = {
+
+        name: $("pName").value.trim(),
+        email: $("pEmail").value.trim(),
+        phone: $("pPhone").value.trim(),
+        city: $("pCity").value.trim()
+
+    };
+
+    save("llProfile", profile);
+
+    $("sideName").textContent = profile.name || "Welcome!";
+
+    renderProfileSection();
+
+}
+
+
+/* CANCEL PROFILE EDIT */
+
+function cancelProfileEdit() {
+    renderProfileSection();
+}
+
+
+/* ESCAPE TEXT */
+
+function escapeText(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+
+    }[character]));
+
+}
+
+
+/* ESCAPE ATTRIBUTE VALUES */
+
+function escapeAttribute(value) {
+    return escapeText(value);
+}
+
+
+/* NOTIFICATION SETTINGS */
+
+function loadNotifications() {
+
+    const settings = JSON.parse(
+        localStorage.getItem("llNotifications") ||
+        '{"requests":true,"donations":true,"news":false}'
+    );
+
+    $("nRequests").checked = settings.requests;
+    $("nDonations").checked = settings.donations;
+    $("nNews").checked = settings.news;
+
+}
+
+
+function saveNotifications() {
+
+    save("llNotifications", {
+
+        requests: $("nRequests").checked,
+        donations: $("nDonations").checked,
+        news: $("nNews").checked
+
+    });
+
+    $("notificationMsg").textContent =
+        "Notification preferences saved on this browser.";
+
+}
+
+
+/* DISPLAY DONOR REGISTRATIONS */
+
+function renderDonations() {
+
+    const list = read("llDonations");
+
+    $("donationRecords").innerHTML = list.length
+
+        ? list.map(item => `
+
+            <div class="record">
+
+                <strong>${escapeText(item.fullName)}</strong>
+
+                <span class="tag">
+                    ${escapeText(item.bloodGroup)}
+                </span>
+
+                <p class="muted">
+                    ${escapeText(item.city)} ·
+                    ${escapeText(item.phone)}
+                </p>
+
+                <small>
+                    Registration submitted:
+                    ${escapeText(item.date)}
+                </small>
+
+            </div>
+
+        `).join("")
+
+        : `
+            <div class="empty">
+                No donor registrations submitted from this dashboard yet.
+            </div>
+        `;
+
+}
+
+
+/* DISPLAY BLOOD REQUESTS */
+
+function renderRequests() {
+
+    const list = read("llRequests");
+
+    $("requestRecords").innerHTML = list.length
+
+        ? list.map(item => `
+
+            <div class="record">
+
+                <strong>
+                    ${escapeText(item.patientName)}
+                </strong>
+
+                <span class="tag">
+                    ${escapeText(item.bloodGroup)}
+                </span>
+
+                <p class="muted">
+                    ${escapeText(item.hospital)},
+                    ${escapeText(item.city)}
+                </p>
+
+                <p>
+                    ${escapeText(item.units)} unit(s) ·
+                    ${escapeText(item.urgency)} urgency
+                </p>
+
+                <small>
+                    Submitted: ${escapeText(item.date)}
+                    · Status: Submitted to server
+                </small>
+
+            </div>
+
+        `).join("")
+
+        : `
+            <div class="empty">
+                No blood requests submitted from this dashboard yet.
+            </div>
+        `;
+
+}
+
+
+/* DONOR REGISTRATION API */
+
+$("donorForm").addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const data = {
+
+        fullName: $("dName").value.trim(),
+        age: Number($("dAge").value),
+        gender: $("dGender").value,
+        bloodGroup: $("dBlood").value,
+        city: $("dCity").value.trim(),
+        phone: $("dPhone").value.trim(),
+        email: $("dEmail").value.trim(),
+        available: true,
+        lastDonationDate: $("dDate").value || null
+
+    };
+
+    const button = $("donorForm").querySelector(
+        "button[type='submit']"
+    );
+
+    button.disabled = true;
+    button.textContent = "Submitting...";
+
+    $("donorMsg").textContent =
+        "Submitting donor registration...";
+
+    try {
+
+        const response = await fetch("/api/donors", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(data)
+
+        });
+
+        if (!response.ok) {
+            throw new Error("Server returned " + response.status);
+        }
+
+        const list = read("llDonations");
+
+        list.unshift({
+            ...data,
+            date: new Date().toLocaleString()
+        });
+
+        save("llDonations", list);
+
+        $("donorMsg").textContent =
+            "Donor registration submitted successfully!";
+
+        $("donorForm").reset();
+
+    } catch (error) {
+
+        $("donorMsg").textContent =
+            "Could not submit registration. Check that the LifeLink server is running. " +
+            error.message;
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Submit Donor Registration";
+
+    }
+
+});
+
+
+/* BLOOD REQUEST API */
+
+$("requestForm").addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const data = {
+
+        patientName: $("rName").value.trim(),
+        bloodGroup: $("rBlood").value,
+        hospital: $("rHospital").value.trim(),
+        city: $("rCity").value.trim(),
+        units: Number($("rUnits").value),
+        urgency: $("rUrgency").value,
+        contactNumber: $("rPhone").value.trim()
+
+    };
+
+    const button = $("requestForm").querySelector(
+        "button[type='submit']"
+    );
+
+    button.disabled = true;
+    button.textContent = "Submitting...";
+
+    $("requestMsg").textContent =
+        "Submitting blood request...";
+
+    try {
+
+        const response = await fetch("/api/requests", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(data)
+
+        });
+
+        if (!response.ok) {
+            throw new Error("Server returned " + response.status);
+        }
+
+        const list = read("llRequests");
+
+        list.unshift({
+            ...data,
+            date: new Date().toLocaleString()
+        });
+
+        save("llRequests", list);
+
+        $("requestMsg").textContent =
+            "Blood request submitted successfully!";
+
+        $("requestForm").reset();
+
+    } catch (error) {
+
+        $("requestMsg").textContent =
+            "Could not submit request. Check that the LifeLink server is running. " +
+            error.message;
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Submit Blood Request";
+
+    }
+
+});
+
+
+/* CLOSE MODAL WHEN CLICKING OUTSIDE */
+
+document.querySelectorAll(".modal").forEach(modal => {
+
+    modal.addEventListener("click", event => {
+
+        if (event.target === modal) {
+            modal.classList.remove("show");
+        }
+
+    });
+
+});
+
+
+/* UPDATE SIDEBAR NAME */
+
+const savedProfile = JSON.parse(
+    localStorage.getItem("llProfile") || "{}"
+);
+
+$("sideName").textContent =
+    savedProfile.name || "Welcome!";
+
+
+/* OPEN DASHBOARD */
+
+showPage("overview");
+
+</script>
+
+</body>
+</html>
